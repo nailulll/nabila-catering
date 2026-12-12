@@ -1,7 +1,6 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
-import { Button } from '@/components/ui/button';
+import { useEffect } from "react";
 
 export default function Error({
   error,
@@ -15,19 +14,25 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-5">
-      <div className="text-center space-y-6 max-w-md">
-        <h1 className="text-4xl font-bold text-dark">Oops!</h1>
-        <h2 className="text-xl font-semibold text-dark">Terjadi Kesalahan</h2>
-        <p className="text-gray-600">
-          Maaf, terjadi kesalahan saat memuat halaman. Silakan coba lagi.
+    <div className="min-h-[70vh] flex items-center justify-center px-5">
+      <div className="text-center space-y-5 max-w-md">
+        <p className="text-[11px] uppercase tracking-[0.2em] font-semibold text-maroon">
+          Kendala Halaman
         </p>
-        <Button
+        <h1 className="font-serif text-4xl font-semibold text-ink">
+          Terjadi Kesalahan
+        </h1>
+        <p className="text-sm text-muted leading-relaxed">
+          Maaf, terjadi kesalahan saat memuat halaman. Silakan coba muat ulang
+          beberapa saat lagi.
+        </p>
+        <button
+          type="button"
           onClick={reset}
-          className="text-white bg-primary py-5 px-8"
+          className="bg-maroon hover:bg-maroon-dark text-cream text-sm font-semibold px-6 py-3 rounded-md cursor-pointer transition-colors"
         >
           Coba Lagi
-        </Button>
+        </button>
       </div>
     </div>
   );

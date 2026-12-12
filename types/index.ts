@@ -1,55 +1,84 @@
-// Types for menu items
-export interface MenuItem {
-  title: string;
-  category: string;
-  src: string;
+export type MenuCategory = "all" | "nasi" | "tumpeng" | "camilan";
+
+export type MenuItemCategory = Exclude<MenuCategory, "all">;
+
+export type TapeClass = "tape-top" | "tape-corner-l" | "tape-corner-r";
+
+export type PackageId = "paket-harian" | "paket-acara" | "paket-kustom";
+
+export type MenuItemId =
+  | "nasi-ayam-bakar"
+  | "nasi-kuning-tumpeng"
+  | "paket-nasi-bulat"
+  | "gorengan-renyah";
+
+export type CatalogItemId = PackageId | MenuItemId;
+
+export interface NavLink {
+  label: string;
+  mobileLabel: string;
+  href: string;
 }
 
-// Types for pricing features
-export interface PricingFeature {
+export interface MenuFilterOption {
+  id: MenuCategory;
+  label: string;
+}
+
+export interface MenuCatalogItem {
+  id: MenuItemId;
   name: string;
-  active: boolean;
-  question?: string;
+  category: MenuItemCategory;
+  categoryLabel: string;
+  priceLabel: string;
+  note: string;
+  tapeClass: TapeClass;
+  unit: string;
+  min: number;
+  max: number;
+  defQty: number;
+  image: string;
+  shortDesc: string;
+  fullDesc: string;
+  bestFor: string;
+  selectLabel: string;
 }
 
-// Types for pricing plans
-export interface PricingPlan {
-  title: {
-    name: string;
-    question?: string;
-    active: boolean;
-  };
-  description: string;
-  pricing: string;
-  features: PricingFeature[];
-  button: {
-    text: string;
-    link: string;
-    active: boolean;
-  };
+export interface CateringPackage {
+  id: PackageId;
+  code: string;
+  name: string;
+  badge?: string;
+  occasions: string;
+  headline: string;
+  includes: string;
+  priceRange: string;
+  priceSubtext: string;
+  ctaLabel: string;
+  variant: "default" | "featured" | "leaf";
+  unit: string;
+  min: number | null;
+  max: number | null;
+  defQty: number;
+  selectLabel: string;
 }
 
-// Types for testimonials
-export interface Testimonial {
+export interface CustomerReview {
   quote: string;
   name: string;
-  title: string;
+  location: string;
 }
 
-// Types for contact links
-export interface ContactLink {
-  name: string;
-  icon: string;
+export interface EventOption {
+  value: string;
+  label: string;
 }
 
-// Types for menu links
-export interface MenuLink {
+export interface OrderCatalogItem {
+  id: CatalogItemId;
   name: string;
-  link: string;
-}
-
-// Types for social links
-export interface SocialLink {
-  name: string;
-  link: string;
+  unit: string;
+  min: number | null;
+  max: number | null;
+  defQty: number;
 }

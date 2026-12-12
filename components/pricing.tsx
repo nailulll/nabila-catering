@@ -1,207 +1,107 @@
-import { pricingPlans, WHATSAPP_URL } from "@/constants";
-import { Button } from "@/components/ui/button";
-import { Check, Info, Star } from "lucide-react";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+"use client";
+
+import { CATERING_PACKAGES } from "@/constants";
+import { useOrder } from "@/components/order-provider";
 
 export default function Pricing() {
-  return (
-    <TooltipProvider delayDuration={100}>
-      <section
-        className="text-center md:py-24 py-14 lg:mx-auto mx-5"
-        id="pricing"
-        aria-labelledby="pricing-heading"
-      >
-        {/* Section label */}
-        <p className="text-primary text-xs font-semibold uppercase tracking-[0.2em] mb-3">
-          Paket Harga
-        </p>
-        <h2
-          id="pricing-heading"
-          className="md:text-4xl text-2xl font-bold text-[hsl(var(--warm-dark))] max-w-xl mx-auto leading-tight"
-        >
-          Harga Jujur,
-          <br className="hidden sm:block" /> Kualitas Tidak Perlu Diragukan
-        </h2>
-        <p className="md:text-base text-sm text-[hsl(var(--muted-foreground))] max-w-lg mx-auto mt-4 leading-relaxed">
-          Mulai dari makan siang sehari-hari hingga acara besar — semua ada,
-          semua bisa disesuaikan dengan kantong Anda.
-        </p>
+  const { openOrderDrawer } = useOrder();
 
-        <div className="md:max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-5 mt-16">
-          {pricingPlans.map((pricing, index) => {
-            const isFeatured = index === 1;
+  return (
+    <section
+      id="paket"
+      className="scroll-mt-16 bg-linen/60 border-y border-hairline py-16 sm:py-20"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.2em] font-semibold text-leaf mb-1.5">
+              02 / Daftar Paket &amp; Harga
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-tight">
+              Harga Jujur, Bisa Disesuaikan Acara
+            </h2>
+          </div>
+          <p className="text-xs sm:text-sm text-muted max-w-sm">
+            Pilih paket di bawah untuk langsung menghitung perkiraan anggaran
+            dan menyiapkan pesan WhatsApp.
+          </p>
+        </div>
+
+        {/* Hairline Table Layout */}
+        <div className="border-t-2 border-ink divide-y divide-hairline bg-cream/60 rounded-lg px-4 sm:px-6">
+          {CATERING_PACKAGES.map((pkg) => {
+            const isFeatured = pkg.variant === "featured";
+            const isLeaf = pkg.variant === "leaf";
+
+            const rowClass = isFeatured
+              ? "py-7 -mx-4 sm:-mx-6 px-4 sm:px-6 bg-white border-l-4 border-maroon grid grid-cols-1 md:grid-cols-12 gap-4 items-center"
+              : "py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-center";
+
+            const codeClass = isFeatured
+              ? "text-[11px] uppercase tracking-[0.16em] text-maroon font-semibold"
+              : isLeaf
+              ? "text-[11px] uppercase tracking-[0.16em] text-leaf font-semibold"
+              : "text-[11px] uppercase tracking-[0.16em] text-muted";
+
+            const priceClass = isLeaf
+              ? "font-serif text-lg font-semibold text-leaf"
+              : "font-serif text-lg font-semibold text-maroon";
+
+            const ctaClass = isFeatured
+              ? "inline-flex items-center justify-center bg-maroon hover:bg-maroon-dark text-cream text-xs font-semibold px-4 py-2.5 rounded-md cursor-pointer transition-colors w-full md:w-auto"
+              : isLeaf
+              ? "inline-flex items-center justify-center border border-leaf text-leaf hover:bg-leaf hover:text-cream text-xs font-semibold px-4 py-2.5 rounded-md cursor-pointer transition-colors w-full md:w-auto"
+              : "inline-flex items-center justify-center border border-ink/30 hover:border-maroon hover:text-maroon text-ink text-xs font-semibold px-4 py-2.5 rounded-md cursor-pointer transition-colors w-full md:w-auto";
 
             return (
-              <article
-                key={index}
-                className={`relative rounded-2xl text-left xl:p-12 p-8 transition-all duration-200 ${
-                  isFeatured
-                    ? "text-white shadow-2xl scale-[1.02]"
-                    : "border border-primary/15 bg-white shadow-sm hover:shadow-md hover:shadow-primary/5"
-                }`}
-                style={
-                  isFeatured
-                    ? { backgroundColor: "hsl(4, 72%, 34%)" }
-                    : undefined
-                }
-              >
-                {/* Popular badge */}
-                {isFeatured && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-                    <span className="inline-flex items-center gap-1 bg-[hsl(38,72%,55%)] text-[hsl(10,50%,15%)] text-xs font-bold px-4 py-1.5 rounded-full shadow-sm whitespace-nowrap">
-                      <Star size={10} fill="currentColor" />
-                      Pilihan Terpopuler
-                    </span>
-                  </div>
-                )}
-
-                {/* Title + optional tooltip */}
-                <h3
-                  className={`text-xl font-bold flex items-center gap-2 ${
-                    isFeatured ? "text-white" : "text-[hsl(var(--warm-dark))]"
-                  }`}
-                >
-                  {pricing.title.name}
-                  {pricing.title.question && (
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <button
-                          className={`flex-shrink-0 rounded-full transition-colors ${
-                            isFeatured
-                              ? "text-white/50 hover:text-white/90"
-                              : "text-gray-400 hover:text-primary"
-                          }`}
-                          aria-label="Informasi harga"
-                        >
-                          <Info size={15} />
-                        </button>
-                      </TooltipTrigger>
-                      <TooltipContent side="top">
-                        <p>Harga bisa berubah tergantung pilihan menu</p>
-                      </TooltipContent>
-                    </Tooltip>
+              <div key={pkg.id} className={rowClass}>
+                <div className="md:col-span-3">
+                  {pkg.badge ? (
+                    <div className="flex items-center gap-2">
+                      <span className={codeClass}>{pkg.code}</span>
+                      <span className="text-[10px] uppercase tracking-wider bg-gold/25 text-maroon font-semibold px-2 py-0.5 rounded">
+                        {pkg.badge}
+                      </span>
+                    </div>
+                  ) : (
+                    <span className={codeClass}>{pkg.code}</span>
                   )}
-                </h3>
-
-                <p
-                  className={`text-sm mt-5 lg:mt-8 leading-relaxed lg:h-20 ${
-                    isFeatured
-                      ? "text-white/75"
-                      : "text-[hsl(var(--muted-foreground))]"
-                  }`}
-                >
-                  {pricing.description}
-                </p>
-
-                <p
-                  className={`text-3xl font-bold my-6 lg:my-8 ${
-                    isFeatured ? "text-white" : "text-[hsl(var(--warm-dark))]"
-                  }`}
-                >
-                  {pricing.pricing}
-                  <span
-                    className={`text-sm font-normal ml-1 ${
-                      isFeatured
-                        ? "text-white/60"
-                        : "text-[hsl(var(--muted-foreground))]"
+                  <h3
+                    className={`font-serif text-2xl font-semibold text-ink ${
+                      pkg.badge ? "mt-1" : "mt-0.5"
                     }`}
                   >
-                    / Pack
-                  </span>
-                </p>
+                    {pkg.name}
+                  </h3>
+                  <p className="text-xs text-muted mt-0.5">{pkg.occasions}</p>
+                </div>
 
-                <Button
-                  className={`py-6 w-full rounded-xl font-semibold transition-all duration-200 ${
-                    isFeatured
-                      ? "bg-white text-primary hover:bg-white/90 shadow-md"
-                      : "text-white bg-primary hover:bg-primary/90 shadow-sm shadow-primary/20"
-                  }`}
-                  asChild
-                >
-                  <a
-                    href={WHATSAPP_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${pricing.button.text} - ${pricing.title.name}`}
+                <div className="md:col-span-4 text-xs sm:text-sm text-muted leading-relaxed">
+                  <p className="text-ink font-medium mb-1">{pkg.headline}</p>
+                  <p>{pkg.includes}</p>
+                </div>
+
+                <div className="md:col-span-3 md:text-right">
+                  <p className={`${priceClass} md:whitespace-nowrap`}>
+                    {pkg.priceRange}
+                  </p>
+                  <p className="text-[11px] text-muted">{pkg.priceSubtext}</p>
+                </div>
+
+                <div className="md:col-span-2 md:text-right">
+                  <button
+                    type="button"
+                    onClick={() => openOrderDrawer(pkg.id)}
+                    className={ctaClass}
                   >
-                    {pricing.button.text}
-                  </a>
-                </Button>
-
-                <ul className="mt-8 space-y-3.5">
-                  {pricing.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-center gap-3">
-                      <span
-                        className={`flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center ${
-                          isFeatured
-                            ? feature.active
-                              ? "bg-white/20"
-                              : "bg-white/10"
-                            : feature.active
-                              ? "bg-primary/10"
-                              : "bg-gray-100"
-                        }`}
-                      >
-                        <Check
-                          strokeWidth={3}
-                          size={11}
-                          className={
-                            isFeatured
-                              ? feature.active
-                                ? "text-white"
-                                : "text-white/35"
-                              : feature.active
-                                ? "text-primary"
-                                : "text-gray-400"
-                          }
-                          aria-hidden="true"
-                        />
-                      </span>
-                      <span
-                        className={`text-sm flex items-center gap-1.5 ${
-                          isFeatured
-                            ? feature.active
-                              ? "text-white/90"
-                              : "text-white/35"
-                            : feature.active
-                              ? "text-[hsl(var(--foreground))]"
-                              : "text-gray-400"
-                        }`}
-                      >
-                        {feature.name}
-                        {feature.question && (
-                          <Tooltip>
-                            <TooltipTrigger asChild>
-                              <button
-                                className={`flex-shrink-0 rounded-full transition-colors ${
-                                  isFeatured
-                                    ? "text-white/40 hover:text-white/80"
-                                    : "text-gray-400 hover:text-primary"
-                                }`}
-                                aria-label="Informasi"
-                              >
-                                <Info size={13} />
-                              </button>
-                            </TooltipTrigger>
-                            <TooltipContent side="top">
-                              <p>Harga bisa berubah tergantung pilihan menu</p>
-                            </TooltipContent>
-                          </Tooltip>
-                        )}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
+                    {pkg.ctaLabel}
+                  </button>
+                </div>
+              </div>
             );
           })}
         </div>
-      </section>
-    </TooltipProvider>
+      </div>
+    </section>
   );
 }
