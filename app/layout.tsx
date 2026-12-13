@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: "%s | Nabila Katering",
   },
   description:
-    "Dimasak harian dari bahan segar pilihan dan bumbu rumahan yang meresap. Melayani pesanan katering khusus area Kecamatan Lakbok & Kabupaten Ciamis, Jawa Barat.",
+    "Dimasak harian dari bahan segar pilihan dan bumbu rumahan yang meresap. Saat ini hanya melayani pesanan katering untuk wilayah Kecamatan Lakbok saja.",
   keywords: [
     "catering ciamis",
     "catering lakbok",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     url: "https://nabilacatering.web.id",
     title: "Nabila Katering — Masakan Rumahan Asli Lakbok, Ciamis",
     description:
-      "Dimasak harian dari bahan segar pilihan dan bumbu rumahan yang meresap untuk syukuran, kepungan, arisan, hingga makan siang di Lakbok & Ciamis.",
+      "Dimasak harian dari bahan segar pilihan dan bumbu rumahan yang meresap untuk syukuran, kepungan, arisan, hingga makan siang khusus wilayah Lakbok.",
     siteName: "Nabila Katering",
     images: [
       {
@@ -82,7 +82,7 @@ export const metadata: Metadata = {
     site: "@nabilacatering.web.id",
     title: "Nabila Katering — Masakan Rumahan Asli Lakbok, Ciamis",
     description:
-      "Masakan rumahan hangat untuk setiap acara keluarga di Lakbok dan Ciamis.",
+      "Masakan rumahan hangat untuk setiap acara keluarga khusus wilayah Lakbok.",
     images: [HERO_IMAGE],
   },
   robots: {
@@ -111,7 +111,7 @@ export default function RootLayout({
     name: "Nabila Katering",
     image: `https://nabilacatering.web.id${HERO_IMAGE}`,
     description:
-      "Masakan rumahan ibu, hangat untuk setiap acara keluarga. Melayani pesanan khusus area Kecamatan Lakbok & Kabupaten Ciamis, Jawa Barat.",
+      "Masakan rumahan ibu, hangat untuk setiap acara keluarga. Saat ini hanya melayani pesanan khusus wilayah Kecamatan Lakbok saja.",
     address: {
       "@type": "PostalAddress",
       streetAddress: "RT 08 RW 03, Desa Baregbeg",
@@ -128,7 +128,7 @@ export default function RootLayout({
     url: "https://nabilacatering.web.id",
     telephone: "+62-831-1765-6712",
     servesCuisine: "Indonesian",
-    priceRange: "Rp 12.000 - Rp 40.000",
+    priceRange: "Rp 14.000 - Rp 48.000",
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: "5.0",

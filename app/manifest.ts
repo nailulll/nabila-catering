@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Nabila Katering — Masakan Rumahan Asli Lakbok, Ciamis",
     short_name: "Nabila Katering",
     description:
-      "Dimasak harian dari bahan segar pilihan dan bumbu rumahan yang meresap. Melayani pesanan katering khusus area Kecamatan Lakbok & Kabupaten Ciamis, Jawa Barat.",
+      "Dimasak harian dari bahan segar pilihan dan bumbu rumahan yang meresap. Saat ini hanya melayani pesanan katering untuk wilayah Kecamatan Lakbok saja.",
     start_url: "/",
     display: "standalone",
     background_color: "#F8F5EC",

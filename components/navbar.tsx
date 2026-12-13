@@ -13,8 +13,7 @@ export default function Navbar() {
       {/* Service Area Bar */}
       <div className="bg-maroon text-cream text-xs py-2 px-4 text-center tracking-wide border-b border-gold/30">
         <span>
-          Melayani pesanan khusus area Kecamatan Lakbok &amp; Kabupaten Ciamis,
-          Jawa Barat
+          Saat ini hanya melayani pesanan untuk wilayah Kecamatan Lakbok saja
         </span>
       </div>
 

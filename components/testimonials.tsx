@@ -12,7 +12,7 @@ export default function Testimonials() {
             03 / Cerita Pelanggan
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-ink">
-            Sudah Dipercaya Warga Lakbok &amp; Ciamis
+            Sudah Dipercaya Warga Lakbok
           </h2>
         </div>
         <span className="text-xs text-muted">Rating 5.0 ★ di Google Maps</span>

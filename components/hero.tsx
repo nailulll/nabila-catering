@@ -29,7 +29,7 @@ export default function Hero() {
           <p className="text-sm sm:text-base text-muted leading-relaxed max-w-lg">
             Dimasak harian dari bahan segar pilihan dan bumbu rumahan yang
             meresap. Siap menemani syukuran, tradisi kepungan, arisan, hingga
-            makan siang di wilayah Lakbok dan Ciamis.
+            makan siang khusus wilayah Lakbok.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">

@@ -34,8 +34,8 @@ export const NAV_LINKS: NavLink[] = [
 ];
 
 export const HERO_METADATA = [
-  { label: "Area Layanan", value: "Lakbok & Kab. Ciamis" },
-  { label: "Paket Mulai", value: "Rp 12.000 / pack" },
+  { label: "Area Layanan", value: "Khusus Wilayah Lakbok" },
+  { label: "Paket Mulai", value: "Rp 14.000 / pack" },
   { label: "Penilaian Warga", value: "5.0 ★ di Google Maps" },
   { label: "WhatsApp Dapur", value: BUSINESS_PHONE },
 ] as const;
@@ -53,32 +53,32 @@ export const MENU_ITEMS: MenuCatalogItem[] = [
     name: "Nasi Ayam Bakar",
     category: "nasi",
     categoryLabel: "Nasi & Lauk",
-    priceLabel: "Mulai Rp 12.000",
+    priceLabel: "Mulai Rp 14.000",
     note: "Bumbu kecap meresap sampai dalam",
     tapeClass: "tape-corner-l",
     unit: "porsi",
-    min: 12000,
-    max: 15000,
+    min: 14000,
+    max: 18000,
     defQty: 30,
     image: "/images/menu-nasi-ayam-bakar.jpg",
     shortDesc:
       "Ayam bakar bumbu rempah & kecap, nasi hangat, lalapan segar, dan sambal terasi rumahan.",
     fullDesc:
-      "Menu paling sering dipuji pelanggan Lakbok dan Ciamis — ayam diungkep bumbu rempah lalu dibakar dengan olesan kecap manis gurih, disajikan bersama nasi pulen, lalapan segar, dan sambal ulek.",
+      "Menu paling sering dipuji pelanggan sekitar Lakbok — ayam diungkep bumbu rempah lalu dibakar dengan olesan kecap manis gurih, disajikan bersama nasi pulen, lalapan segar, dan sambal ulek.",
     bestFor: "Makan siang kantor, syukuran keluarga, dan jamuan tamu.",
-    selectLabel: "Nasi Ayam Bakar (Mulai Rp 12.000 / porsi)",
+    selectLabel: "Nasi Ayam Bakar (Mulai Rp 14.000 / porsi)",
   },
   {
     id: "nasi-kuning-tumpeng",
     name: "Nasi Kuning Tumpeng",
     category: "tumpeng",
     categoryLabel: "Tumpeng Acara",
-    priceLabel: "Mulai Rp 100.000",
+    priceLabel: "Mulai Rp 120.000",
     note: "Siap antar untuk syukuran & selamatan",
     tapeClass: "tape-corner-r",
     unit: "tampah",
-    min: 100000,
-    max: 250000,
+    min: 120000,
+    max: 300000,
     defQty: 1,
     image: "/images/menu-nasi-kuning-tumpeng.jpg",
     shortDesc:
@@ -86,27 +86,27 @@ export const MENU_ITEMS: MenuCatalogItem[] = [
     fullDesc:
       "Tumpeng nasi kuning gurih dilengkapi ayam bumbu, perkedel kentang, telur iris, orek tempe, lalapan segar, dan sambal. Ukuran tampah bisa disesuaikan jumlah tamu acara Anda.",
     bestFor: "Syukuran rumah, ulang tahun, selamatan, dan peresmian.",
-    selectLabel: "Nasi Kuning Tumpeng (Mulai Rp 100.000 / tampah)",
+    selectLabel: "Nasi Kuning Tumpeng (Mulai Rp 120.000 / tampah)",
   },
   {
     id: "paket-nasi-bulat",
     name: "Paket Nasi Bulat",
     category: "nasi",
     categoryLabel: "Nasi & Lauk",
-    priceLabel: "Mulai Rp 15.000",
-    note: "Praktis & rapi buat kondangan RT",
+    priceLabel: "Mulai Rp 18.000",
+    note: "Praktis & rapi buat syukuran & kepungan",
     tapeClass: "tape-top",
     unit: "pack",
-    min: 15000,
-    max: 20000,
+    min: 18000,
+    max: 24000,
     defQty: 30,
     image: "/images/menu-paket-nasi-bulat.jpg",
     shortDesc:
       "Kemasan mangkuk bulat praktis beralas daun pisang berisi nasi, lauk utama, telur, sayur, dan sambal.",
     fullDesc:
       "Pilihan rapi dan praktis untuk dibagikan langsung kepada tamu acara. Wadah bulat kokoh dengan porsi nasi dan lauk seimbang yang tetap hangat sampai tujuan.",
-    bestFor: "Tradisi kepungan, kondangan RT, dan acara kumpul keluarga.",
-    selectLabel: "Paket Nasi Bulat (Mulai Rp 15.000 / pack)",
+    bestFor: "Tradisi kepungan, pengajian, dan acara kumpul keluarga.",
+    selectLabel: "Paket Nasi Bulat (Mulai Rp 18.000 / pack)",
   },
   {
     id: "gorengan-renyah",
@@ -139,15 +139,15 @@ export const CATERING_PACKAGES: CateringPackage[] = [
     headline: "Porsi terjangkau dengan cita rasa rumahan yang bikin nagih.",
     includes:
       "Termasuk: Menu utama pilihan Anda, wadah makan standar, opsi camilan pendamping.",
-    priceRange: "Rp 12.000 – 15.000",
+    priceRange: "Rp 14.000 – 18.000",
     priceSubtext: "per pack",
     ctaLabel: "Pilih Paket →",
     variant: "default",
     unit: "pack",
-    min: 12000,
-    max: 15000,
+    min: 14000,
+    max: 18000,
     defQty: 25,
-    selectLabel: "Paket Harian (Rp 12.000 – Rp 15.000 / pack)",
+    selectLabel: "Paket Harian (Rp 14.000 – Rp 18.000 / pack)",
   },
   {
     id: "paket-acara",
@@ -159,15 +159,15 @@ export const CATERING_PACKAGES: CateringPackage[] = [
       "Pilihan terbaik untuk tradisi kepungan, syukuran, atau reuni keluarga.",
     includes:
       "Termasuk: Menu utama pilihan Anda, wadah makan standar, camilan pendamping, dan minuman pilihan.",
-    priceRange: "Rp 23.000 – 40.000",
+    priceRange: "Rp 28.000 – 48.000",
     priceSubtext: "per pack",
     ctaLabel: "Pilih Paket →",
     variant: "featured",
     unit: "pack",
-    min: 23000,
-    max: 40000,
+    min: 28000,
+    max: 48000,
     defQty: 30,
-    selectLabel: "Paket Acara — Terpopuler (Rp 23.000 – Rp 40.000 / pack)",
+    selectLabel: "Paket Acara — Terpopuler (Rp 28.000 – Rp 48.000 / pack)",
   },
   {
     id: "paket-kustom",
@@ -201,7 +201,7 @@ export const EVENT_OPTIONS: EventOption[] = [
   { value: "Syukuran", label: "Syukuran" },
   { value: "Tradisi Kepungan", label: "Tradisi Kepungan" },
   { value: "Arisan", label: "Arisan" },
-  { value: "Kondangan / Reuni Keluarga", label: "Kondangan / Reuni" },
+  { value: "Pengajian / Reuni Keluarga", label: "Pengajian / Reuni" },
   { value: "Makan Siang Kantor", label: "Makan Siang Kantor" },
 ];
 
@@ -216,13 +216,13 @@ export const CUSTOMER_REVIEWS: CustomerReview[] = [
     quote:
       "“Harganya sangat terjangkau tapi kualitasnya nggak murahan. Porsi cukup, makanan datang tepat waktu, dan memuaskan. Bakal pesan lagi!”",
     name: "Pak Darmawan",
-    location: "Ciamis Kota",
+    location: "Jamban, Lakbok",
   },
   {
     quote:
-      "“Buat kondangan RT kemarin saya percayakan ke Nabila Katering. Hasilnya? Tamu pada tanya cateringnya mana — semua minta kontaknya!”",
+      "“Buat pengajian RT kemarin saya percayakan ke Nabila Katering. Hasilnya? Tamu pada tanya cateringnya mana — semua minta kontaknya!”",
     name: "Ibu Rahayati",
-    location: "Pamarican, Ciamis",
+    location: "Cikawung, Lakbok",
   },
 ];
 
