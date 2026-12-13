@@ -6,7 +6,12 @@ import React, { Suspense } from "react";
 import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
 import { OrderProvider } from "@/components/order-provider";
-import { FACEBOOK_URL, HERO_IMAGE, INSTAGRAM_URL } from "@/constants";
+import {
+  CATERING_PACKAGES,
+  GOOGLE_MAPS_URL,
+  HERO_IMAGE,
+  MENU_ITEMS,
+} from "@/constants";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -29,27 +34,32 @@ const caveat = Caveat({
   weight: ["500", "600"],
   variable: "--font-caveat",
   display: "swap",
+  preload: false,
 });
 
+const SITE_URL = "https://nabilacatering.web.id";
+const SITE_TITLE = "Catering Lakbok Ciamis Mulai Rp 14rb | Nabila Katering";
+const SITE_DESCRIPTION =
+  "Jasa catering & nasi box rumahan khusus wilayah Kecamatan Lakbok, Ciamis mulai Rp 14.000/pack. Tersedia ayam bakar, tumpeng & paket syukuran. Pesan via WA!";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nabilacatering.web.id"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Nabila Katering — Masakan Rumahan Asli Lakbok, Ciamis",
+    default: SITE_TITLE,
     template: "%s | Nabila Katering",
   },
-  description:
-    "Dimasak harian dari bahan segar pilihan dan bumbu rumahan yang meresap. Saat ini hanya melayani pesanan katering untuk wilayah Kecamatan Lakbok saja.",
+  description: SITE_DESCRIPTION,
   keywords: [
-    "catering ciamis",
     "catering lakbok",
+    "katering lakbok",
+    "catering lakbok ciamis",
     "nabila katering",
-    "masakan rumahan lakbok",
-    "nasi tumpeng ciamis",
+    "nasi box lakbok",
+    "nasi kotak lakbok",
+    "nasi tumpeng lakbok ciamis",
     "ayam bakar lakbok",
+    "masakan rumahan lakbok",
     "jasa catering ciamis",
-    "catering murah ciamis",
-    "pesan catering lakbok",
-    "katering acara ciamis",
   ],
   authors: [{ name: "Nabila Katering" }],
   creator: "Nabila Katering",
@@ -62,27 +72,25 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "id_ID",
-    url: "https://nabilacatering.web.id",
-    title: "Nabila Katering — Masakan Rumahan Asli Lakbok, Ciamis",
-    description:
-      "Dimasak harian dari bahan segar pilihan dan bumbu rumahan yang meresap untuk syukuran, kepungan, arisan, hingga makan siang khusus wilayah Lakbok.",
+    url: SITE_URL,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     siteName: "Nabila Katering",
     images: [
       {
         url: HERO_IMAGE,
         width: 1000,
         height: 750,
-        alt: "Hidangan Nasi Kuning Tumpeng dan Ayam Bakar Nabila Katering",
+        alt: "Hidangan Nasi Kuning Tumpeng dan Ayam Bakar Nabila Katering Lakbok, Ciamis",
         type: "image/jpeg",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    site: "@nabilacatering.web.id",
-    title: "Nabila Katering — Masakan Rumahan Asli Lakbok, Ciamis",
+    title: SITE_TITLE,
     description:
-      "Masakan rumahan hangat untuk setiap acara keluarga khusus wilayah Lakbok.",
+      "Jasa catering & nasi box rumahan khusus Kecamatan Lakbok, Ciamis mulai Rp 14.000/pack. Ayam bakar, tumpeng & paket syukuran.",
     images: [HERO_IMAGE],
   },
   robots: {
@@ -97,7 +105,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://nabilacatering.web.id",
+    canonical: SITE_URL,
   },
 };
 
@@ -106,49 +114,72 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Restaurant",
-    "@id": "https://nabilacatering.web.id",
+    "@type": ["FoodEstablishment", "LocalBusiness"],
+    "@id": `${SITE_URL}/#business`,
     name: "Nabila Katering",
-    image: `https://nabilacatering.web.id${HERO_IMAGE}`,
+    logo: `${SITE_URL}/logo.png`,
+    image: [
+      `${SITE_URL}${HERO_IMAGE}`,
+      ...MENU_ITEMS.map((item) => `${SITE_URL}${item.image}`),
+    ],
     description:
-      "Masakan rumahan ibu, hangat untuk setiap acara keluarga. Saat ini hanya melayani pesanan khusus wilayah Kecamatan Lakbok saja.",
+      "Jasa catering masakan rumahan khusus wilayah Kecamatan Lakbok, Kabupaten Ciamis. Melayani nasi box, nasi ayam bakar, nasi kuning tumpeng, dan paket syukuran — bisa ambil langsung di dapur Desa Baregbeg.",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "RT 08 RW 03, Desa Baregbeg",
-      addressLocality: "Lakbok",
+      streetAddress: "Desa Baregbeg",
+      addressLocality: "Kec. Lakbok, Kabupaten Ciamis",
       addressRegion: "Jawa Barat",
       postalCode: "46385",
       addressCountry: "ID",
     },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: "-7.402893",
-      longitude: "108.683532",
+    areaServed: {
+      "@type": "AdministrativeArea",
+      name: "Kecamatan Lakbok, Kabupaten Ciamis, Jawa Barat",
     },
-    url: "https://nabilacatering.web.id",
+    hasMap: GOOGLE_MAPS_URL,
+    url: SITE_URL,
     telephone: "+62-831-1765-6712",
-    servesCuisine: "Indonesian",
+    servesCuisine: ["Indonesian", "Sundanese", "Javanese"],
     priceRange: "Rp 14.000 - Rp 48.000",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "5.0",
-      reviewCount: "4",
-    },
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Paket & Menu Katering Nabila Katering Lakbok",
+      itemListElement: [
+        ...CATERING_PACKAGES.map((pkg) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: `${pkg.name} (${pkg.occasions})`,
+            description: `${pkg.headline} ${pkg.includes}`,
+          },
+          ...(pkg.min !== null && pkg.max !== null
+            ? {
+                priceSpecification: {
+                  "@type": "PriceSpecification",
+                  minPrice: pkg.min,
+                  maxPrice: pkg.max,
+                  priceCurrency: "IDR",
+                },
+              }
+            : {}),
+        })),
+        ...MENU_ITEMS.map((item) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "MenuItem",
+            name: item.name,
+            description: item.shortDesc,
+            image: `${SITE_URL}${item.image}`,
+          },
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            minPrice: item.min,
+            maxPrice: item.max,
+            priceCurrency: "IDR",
+          },
+        })),
       ],
-      opens: "08:00",
-      closes: "20:00",
     },
-    sameAs: [INSTAGRAM_URL, FACEBOOK_URL],
   };
 
   return (

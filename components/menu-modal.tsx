@@ -46,7 +46,7 @@ export default function MenuModal({ item, onClose, onOrder }: MenuModalProps) {
           <div className="relative w-full h-56 overflow-hidden rounded-md bg-linen">
             <Image
               src={item.image}
-              alt={item.name}
+              alt={item.imageAlt}
               width={1000}
               height={750}
               sizes="(max-width: 640px) 100vw, 512px"

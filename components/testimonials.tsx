@@ -1,4 +1,4 @@
-import { CUSTOMER_REVIEWS } from "@/constants";
+import { CUSTOMER_REVIEWS, GOOGLE_MAPS_URL } from "@/constants";
 
 export default function Testimonials() {
   return (
@@ -12,10 +12,17 @@ export default function Testimonials() {
             03 / Cerita Pelanggan
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-ink">
-            Sudah Dipercaya Warga Lakbok
+            Ulasan Pelanggan Katering di Lakbok
           </h2>
         </div>
-        <span className="text-xs text-muted">Rating 5.0 ★ di Google Maps</span>
+        <a
+          href={GOOGLE_MAPS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-xs text-muted hover:text-maroon underline underline-offset-4 transition-colors"
+        >
+          Rating 5.0 ★ di Google Maps →
+        </a>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:divide-x md:divide-hairline">

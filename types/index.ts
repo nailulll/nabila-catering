@@ -38,6 +38,7 @@ export interface MenuCatalogItem {
   max: number;
   defQty: number;
   image: string;
+  imageAlt: string;
   shortDesc: string;
   fullDesc: string;
   bestFor: string;

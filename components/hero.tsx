@@ -1,12 +1,8 @@
-"use client";
-
 import Image from "next/image";
+import { OrderDrawerButton } from "@/components/order-actions";
 import { HERO_IMAGE, HERO_METADATA } from "@/constants";
-import { useOrder } from "@/components/order-provider";
 
 export default function Hero() {
-  const { openOrderDrawer } = useOrder();
-
   return (
     <section
       id="beranda"
@@ -17,25 +13,25 @@ export default function Hero() {
         <div className="lg:col-span-6 space-y-6">
           <div className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-leaf">
             <span className="w-5 h-[1.5px] bg-leaf" aria-hidden="true" />
-            <span>Dapur Rumahan · Desa Baregbeg</span>
+            <span>Dapur Rumahan · Desa Baregbeg, Lakbok</span>
           </div>
 
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-[52px] font-semibold text-ink leading-[1.1] tracking-tight">
-            Masakan Rumahan Ibu,{" "}
+            Katering Masakan Rumahan Lakbok,{" "}
             <span className="italic font-normal text-maroon">Hangat</span> untuk
             Setiap Acara Keluarga.
           </h1>
 
           <p className="text-sm sm:text-base text-muted leading-relaxed max-w-lg">
             Dimasak harian dari bahan segar pilihan dan bumbu rumahan yang
-            meresap. Siap menemani syukuran, tradisi kepungan, arisan, hingga
-            makan siang khusus wilayah Lakbok.
+            meresap. Melayani pesanan catering nasi box, nasi tumpeng, syukuran,
+            tradisi kepungan, arisan, hingga makan siang khusus wilayah
+            Kecamatan Lakbok, Ciamis.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <button
-              type="button"
-              onClick={() => openOrderDrawer("paket-acara")}
+            <OrderDrawerButton
+              itemId="paket-acara"
               className="inline-flex items-center gap-2 bg-maroon hover:bg-maroon-dark text-cream text-sm font-semibold px-6 py-3 rounded-md cursor-pointer transition-colors"
             >
               <span>Susun Pesanan WA</span>
@@ -53,7 +49,7 @@ export default function Hero() {
                   d="M5 12h14m-6-6 6 6-6 6"
                 />
               </svg>
-            </button>
+            </OrderDrawerButton>
             <a
               href="#paket"
               className="inline-flex items-center gap-2 border border-ink/25 hover:border-maroon hover:text-maroon text-ink text-sm font-semibold px-6 py-3 rounded-md transition-colors"
@@ -70,10 +66,10 @@ export default function Hero() {
             <div className="overflow-hidden rounded-[4px] bg-linen">
               <Image
                 src={HERO_IMAGE}
-                alt="Hidangan Nasi Kuning Tumpeng dan Ayam Bakar Nabila Katering"
+                alt="Hidangan Nasi Kuning Tumpeng dan Ayam Bakar Nabila Katering Lakbok, Ciamis"
                 width={1000}
                 height={750}
-                priority
+                preload
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="w-full aspect-[4/3] object-cover"
               />

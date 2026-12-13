@@ -18,11 +18,9 @@ export const GOOGLE_MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=Nabila+Katering+HMWM%2BVR6+Baregbeg+Lakbok+Ciamis";
 
 export const BUSINESS_PHONE = "+62 831 1765 6712";
+export const BUSINESS_TEL_HREF = `tel:+${WA_NUMBER}`;
 export const BUSINESS_ADDRESS =
-  "RT 08 RW 03, Desa Baregbeg, Kec. Lakbok, Kabupaten Ciamis, Jawa Barat 46385";
-
-export const INSTAGRAM_URL = "https://www.instagram.com";
-export const FACEBOOK_URL = "https://www.facebook.com";
+  "Desa Baregbeg, Kec. Lakbok, Kabupaten Ciamis, Jawa Barat 46385";
 
 export const HERO_IMAGE = "/images/hero-tumpeng-ayam.jpg";
 
@@ -34,7 +32,7 @@ export const NAV_LINKS: NavLink[] = [
 ];
 
 export const HERO_METADATA = [
-  { label: "Area Layanan", value: "Khusus Wilayah Lakbok" },
+  { label: "Area Layanan", value: "Khusus Lakbok, Ciamis" },
   { label: "Paket Mulai", value: "Rp 14.000 / pack" },
   { label: "Penilaian Warga", value: "5.0 ★ di Google Maps" },
   { label: "WhatsApp Dapur", value: BUSINESS_PHONE },
@@ -61,8 +59,10 @@ export const MENU_ITEMS: MenuCatalogItem[] = [
     max: 18000,
     defQty: 30,
     image: "/images/menu-nasi-ayam-bakar.jpg",
+    imageAlt:
+      "Hidangan Nasi Ayam Bakar bumbu kecap dengan lalapan segar dan sambal terasi dari Nabila Katering Lakbok, Ciamis",
     shortDesc:
-      "Ayam bakar bumbu rempah & kecap, nasi hangat, lalapan segar, dan sambal terasi rumahan.",
+      "Ayam bakar bumbu rempah & kecap, nasi hangat, lalapan segar, dan sambal terasi rumahan — tersedia kemasan nasi box / kotak.",
     fullDesc:
       "Menu paling sering dipuji pelanggan sekitar Lakbok — ayam diungkep bumbu rempah lalu dibakar dengan olesan kecap manis gurih, disajikan bersama nasi pulen, lalapan segar, dan sambal ulek.",
     bestFor: "Makan siang kantor, syukuran keluarga, dan jamuan tamu.",
@@ -81,6 +81,8 @@ export const MENU_ITEMS: MenuCatalogItem[] = [
     max: 300000,
     defQty: 1,
     image: "/images/menu-nasi-kuning-tumpeng.jpg",
+    imageAlt:
+      "Nasi Kuning Tumpeng tampah beralas daun pisang dengan ayam bumbu, perkedel, telur iris, dan orek tempe buatan Nabila Katering Lakbok",
     shortDesc:
       "Nasi kuning wangi kunyit & santan dengan lauk komplit tertata rapi di atas tampah daun pisang.",
     fullDesc:
@@ -101,8 +103,10 @@ export const MENU_ITEMS: MenuCatalogItem[] = [
     max: 24000,
     defQty: 30,
     image: "/images/menu-paket-nasi-bulat.jpg",
+    imageAlt:
+      "Paket Nasi Bulat beralas daun pisang dengan lauk utama, telur, sayur, dan sambal untuk acara syukuran dan kepungan di Lakbok",
     shortDesc:
-      "Kemasan mangkuk bulat praktis beralas daun pisang berisi nasi, lauk utama, telur, sayur, dan sambal.",
+      "Alternatif praktis selain nasi box / nasi kotak: mangkuk bulat beralas daun pisang berisi nasi, lauk utama, telur, sayur, dan sambal.",
     fullDesc:
       "Pilihan rapi dan praktis untuk dibagikan langsung kepada tamu acara. Wadah bulat kokoh dengan porsi nasi dan lauk seimbang yang tetap hangat sampai tujuan.",
     bestFor: "Tradisi kepungan, pengajian, dan acara kumpul keluarga.",
@@ -121,6 +125,8 @@ export const MENU_ITEMS: MenuCatalogItem[] = [
     max: 1500,
     defQty: 50,
     image: "/images/menu-gorengan-renyah.jpg",
+    imageAlt:
+      "Aneka gorengan renyah hangat berupa bakwan sayur, tahu isi, dan tempe goreng dari Nabila Katering Lakbok, Ciamis",
     shortDesc:
       "Aneka bakwan sayur, tahu isi, dan tempe goreng renyah hangat untuk suguhan tamu.",
     fullDesc:

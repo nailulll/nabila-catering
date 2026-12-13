@@ -1,16 +1,13 @@
-"use client";
-
+import { CopyTextButton, OrderDrawerButton } from "@/components/order-actions";
 import {
   BUSINESS_ADDRESS,
   BUSINESS_PHONE,
+  BUSINESS_TEL_HREF,
   GOOGLE_MAPS_URL,
   WHATSAPP_INQUIRY_URL,
 } from "@/constants";
-import { useOrder } from "@/components/order-provider";
 
 export default function ContactUs() {
-  const { openOrderDrawer, copyText } = useOrder();
-
   return (
     <section
       id="lokasi"
@@ -23,21 +20,20 @@ export default function ContactUs() {
               04 / Dapur &amp; Pemesanan
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-tight">
-              Siap Masak untuk Acara Anda Berikutnya.
+              Lokasi Dapur &amp; Pemesanan Catering Lakbok
             </h2>
             <p className="text-sm sm:text-base text-muted max-w-xl leading-relaxed">
-              Punya tanggal acara atau masih ingin tanya-tanya menu? Langsung
-              hubungi kami lewat WhatsApp — tidak harus langsung pesan,
-              konsultasi menu dan anggaran gratis.
+              Punya tanggal acara di Kecamatan Lakbok, Ciamis atau masih ingin
+              tanya-tanya menu? Langsung hubungi kami lewat WhatsApp — tidak
+              harus langsung pesan, konsultasi menu dan anggaran gratis.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => openOrderDrawer("paket-acara")}
+              <OrderDrawerButton
+                itemId="paket-acara"
                 className="bg-maroon hover:bg-maroon-dark text-cream text-sm font-semibold px-6 py-3 rounded-md cursor-pointer transition-colors"
               >
                 Susun Pesanan WhatsApp
-              </button>
+              </OrderDrawerButton>
               <a
                 href={GOOGLE_MAPS_URL}
                 target="_blank"
@@ -52,21 +48,22 @@ export default function ContactUs() {
           <div className="lg:col-span-5 bg-white border border-hairline rounded-lg p-6 sm:p-7 space-y-5">
             <div className="pb-4 border-b border-hairline">
               <p className="text-[10px] uppercase tracking-[0.18em] text-muted font-semibold">
-                Alamat Dapur
+                Lokasi Dapur &amp; Pengambilan
               </p>
               <p className="text-sm font-medium text-ink mt-1.5 leading-relaxed">
                 {BUSINESS_ADDRESS}
               </p>
-              <p className="text-xs text-muted mt-1">
-                Kode Maps: HMWM+VR6 · 5.0 ★ (4 ulasan)
+              <p className="text-xs text-muted mt-1.5 leading-relaxed">
+                Pesanan bisa diambil langsung di dapur (direkomendasikan) —
+                detail patokan lokasi kami kirim lewat WhatsApp.
               </p>
-              <button
-                type="button"
-                onClick={() => copyText(BUSINESS_ADDRESS, "Alamat dapur tersalin!")}
+              <CopyTextButton
+                text={BUSINESS_ADDRESS}
+                successMessage="Alamat dapur tersalin!"
                 className="mt-2.5 text-xs font-semibold text-maroon hover:underline cursor-pointer"
               >
                 Salin alamat
-              </button>
+              </CopyTextButton>
             </div>
 
             <div>
@@ -74,18 +71,21 @@ export default function ContactUs() {
                 WhatsApp &amp; Telepon
               </p>
               <p className="font-serif text-xl font-semibold text-ink mt-1">
-                {BUSINESS_PHONE}
+                <a
+                  href={BUSINESS_TEL_HREF}
+                  className="hover:text-maroon transition-colors"
+                >
+                  {BUSINESS_PHONE}
+                </a>
               </p>
               <div className="flex items-center gap-4 mt-2.5">
-                <button
-                  type="button"
-                  onClick={() =>
-                    copyText(BUSINESS_PHONE, "Nomor WhatsApp tersalin!")
-                  }
+                <CopyTextButton
+                  text={BUSINESS_PHONE}
+                  successMessage="Nomor WhatsApp tersalin!"
                   className="text-xs font-semibold text-maroon hover:underline cursor-pointer"
                 >
                   Salin nomor
-                </button>
+                </CopyTextButton>
                 <a
                   href={WHATSAPP_INQUIRY_URL}
                   target="_blank"

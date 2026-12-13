@@ -1,11 +1,7 @@
-"use client";
-
+import { OrderDrawerButton } from "@/components/order-actions";
 import { CATERING_PACKAGES } from "@/constants";
-import { useOrder } from "@/components/order-provider";
 
 export default function Pricing() {
-  const { openOrderDrawer } = useOrder();
-
   return (
     <section
       id="paket"
@@ -18,17 +14,17 @@ export default function Pricing() {
               02 / Daftar Paket &amp; Harga
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-tight">
-              Harga Jujur, Bisa Disesuaikan Acara
+              Daftar Harga Paket Katering Lakbok
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-muted max-w-sm">
-            Pilih paket di bawah untuk langsung menghitung perkiraan anggaran
-            dan menyiapkan pesan WhatsApp.
+            Harga jujur dan bisa disesuaikan acara — pilih paket di bawah untuk
+            langsung menghitung perkiraan anggaran dan menyiapkan pesan WhatsApp.
           </p>
         </div>
 
         {/* Hairline Table Layout */}
-        <div className="border-t-2 border-ink divide-y divide-hairline bg-cream/60 rounded-lg px-4 sm:px-6">
+        <div className="border-t-2 border-ink divide-y divide-hairline bg-cream/60 px-4 sm:px-6">
           {CATERING_PACKAGES.map((pkg) => {
             const isFeatured = pkg.variant === "featured";
             const isLeaf = pkg.variant === "leaf";
@@ -89,13 +85,9 @@ export default function Pricing() {
                 </div>
 
                 <div className="md:col-span-2 md:text-right">
-                  <button
-                    type="button"
-                    onClick={() => openOrderDrawer(pkg.id)}
-                    className={ctaClass}
-                  >
+                  <OrderDrawerButton itemId={pkg.id} className={ctaClass}>
                     {pkg.ctaLabel}
-                  </button>
+                  </OrderDrawerButton>
                 </div>
               </div>
             );

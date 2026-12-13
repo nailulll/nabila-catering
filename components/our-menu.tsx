@@ -34,7 +34,7 @@ export default function OurMenu() {
             01 / Katalog Menu Pilihan
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-tight">
-            Masakan yang Selalu Habis Duluan
+            Menu Katering yang Selalu Habis Duluan
           </h2>
         </div>
 
@@ -80,7 +80,7 @@ export default function OurMenu() {
               >
                 <Image
                   src={item.image}
-                  alt={item.name}
+                  alt={item.imageAlt}
                   width={1000}
                   height={750}
                   sizes="(max-width: 768px) 100vw, 50vw"
@@ -102,6 +102,10 @@ export default function OurMenu() {
                 </h3>
                 <p className="text-xs sm:text-sm text-muted mt-1 leading-relaxed">
                   {item.shortDesc}
+                </p>
+                <p className="text-xs text-leaf mt-1.5 leading-relaxed">
+                  <span className="font-semibold">Cocok untuk:</span>{" "}
+                  {item.bestFor}
                 </p>
               </div>
               <div className="text-right shrink-0">
