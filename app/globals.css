@@ -4,127 +4,138 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --color-dark: #292929;
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
-  --color-chart-1: hsl(var(--chart-1));
-  --color-chart-2: hsl(var(--chart-2));
-  --color-chart-3: hsl(var(--chart-3));
-  --color-chart-4: hsl(var(--chart-4));
-  --color-chart-5: hsl(var(--chart-5));
+  /* Prototype Editorial Palette */
+  --color-cream: #F8F5EC;
+  --color-linen: #EFEBE0;
+  --color-hairline: #D7D2C3;
+  --color-maroon: #1F4730;
+  --color-maroon-dark: #153322;
+  --color-gold: #C8A24A;
+  --color-leaf: #4A7A58;
+  --color-ink: #17241C;
+  --color-muted: #516055;
 
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-sm: calc(var(--radius) - 4px);
+  /* Typography */
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
 
-  --animate-spotlight: spotlight 2s ease 0.75s 1 forwards;
-  --animate-scroll: scroll var(--animation-duration, 40s)
-    var(--animation-direction, forwards) linear infinite;
+  /* Compatibility tokens for shared UI primitives */
+  --color-dark: #17241C;
+  --color-background: #F8F5EC;
+  --color-foreground: #17241C;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #17241C;
+  --color-popover: #F8F5EC;
+  --color-popover-foreground: #17241C;
+  --color-primary: #1F4730;
+  --color-primary-foreground: #F8F5EC;
+  --color-secondary: #EFEBE0;
+  --color-secondary-foreground: #17241C;
+  --color-muted-foreground: #516055;
+  --color-accent: #EFEBE0;
+  --color-accent-foreground: #17241C;
+  --color-destructive: #991B1B;
+  --color-destructive-foreground: #F8F5EC;
+  --color-border: #D7D2C3;
+  --color-input: #D7D2C3;
+  --color-ring: #1F4730;
 
-  @keyframes spotlight {
-    0% {
-      opacity: 0;
-      transform: translate(-72%, -62%) scale(0.5);
-    }
-
-    100% {
-      opacity: 1;
-      transform: translate(-50%, -40%) scale(1);
-    }
-  }
-
-  @keyframes scroll {
-    to {
-      transform: translate(calc(-50% - 0.5rem));
-    }
-  }
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+  --radius-lg: 0.5rem;
+  --radius-md: 0.375rem;
+  --radius-sm: 0.25rem;
 }
 
 @layer base {
-  :root {
-    /* Deep Crimson / Burgundy — merah tua yang kaya */
-    --background: 30 25% 97%;
-    --foreground: 10 15% 12%;
-    --card: 30 20% 94%;
-    --card-foreground: 10 15% 12%;
-    --popover: 30 25% 97%;
-    --popover-foreground: 10 15% 12%;
-    --primary: 4 72% 38%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 20 30% 92%;
-    --secondary-foreground: 10 15% 25%;
-    --muted: 30 18% 90%;
-    --muted-foreground: 10 10% 45%;
-    --accent: 35 65% 88%;
-    --accent-foreground: 10 15% 15%;
-    --destructive: 0 84% 28%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 20 15% 82%;
-    --input: 20 15% 80%;
-    --ring: 4 72% 38%;
-    --radius: 0.75rem;
-
-    /* Custom accent colors */
-    --gold: 38 72% 55%;
-    --cream: 35 60% 93%;
-    --warm-dark: 10 20% 14%;
+  html {
+    background-color: #F8F5EC;
+    color: #17241C;
   }
 
-  /* Focus indicators for accessibility */
+  body {
+    background-color: #F8F5EC;
+    color: #17241C;
+    font-family: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+    caret-color: #1F4730;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   *:focus-visible {
-    @apply outline-2 outline-offset-2 outline-primary;
+    outline: 2px solid #1F4730;
+    outline-offset: 2px;
   }
+}
 
-  button:focus-visible,
-  a:focus-visible {
-    @apply outline-2 outline-offset-2 outline-primary;
-  }
+/* Crisp photo print frame with masking tape */
+.photo-print {
+  background: #FFFFFF;
+  padding: 10px 10px 14px 10px;
+  border: 1px solid #D7D2C3;
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(23, 36, 28, 0.07);
+  position: relative;
+}
+
+.tape {
+  position: absolute;
+  height: 24px;
+  background: rgba(200, 162, 74, 0.32);
+  backdrop-filter: blur(1px);
+  border-left: 1px dashed rgba(23, 36, 28, 0.14);
+  border-right: 1px dashed rgba(23, 36, 28, 0.14);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.tape-top {
+  width: 96px;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+}
+
+.tape-corner-l {
+  width: 72px;
+  top: -9px;
+  left: 18px;
+  transform: rotate(-8deg);
+}
+
+.tape-corner-r {
+  width: 72px;
+  top: -9px;
+  right: 18px;
+  transform: rotate(7deg);
+}
+
+.photo-zoom img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-zoom:hover img {
+  transform: scale(1.03);
 }
 
 ::-webkit-scrollbar {
-  @apply w-1.5 bg-transparent;
+  width: 6px;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply w-1.5 rounded-full;
-  background-color: hsl(var(--primary) / 0.6);
+  border-radius: 9999px;
+  background-color: rgba(31, 71, 48, 0.45);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: hsl(var(--primary));
+  background-color: #1F4730;
 }
 
-/* Improve text rendering */
-* {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Reduce motion for users who prefer it */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {

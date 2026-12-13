@@ -1,11 +1,18 @@
 {
-  "version": 1,
   "skills": {
     "impeccable": {
-      "source": "pbakaus/impeccable",
-      "sourceType": "github",
+      "computedHash": "de1cb76a63d4b721aaf9e326de10ef5cb7545414ee51f70530a921f9659d9b77",
       "skillPath": ".agents/skills/impeccable/SKILL.md",
-      "computedHash": "d55800186ff7651be356015b103047b9dd84f83172cc257042a322491df3502e"
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
+    "seo-audit": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "387228e77445bde085ab9ed4041283af5209c412ad7e594f6b49cef4084d68ea",
+      "skillPath": "skills/seo-audit/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
